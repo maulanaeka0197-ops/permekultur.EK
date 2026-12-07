@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+:root {
+  /* Modern Nature Tech Palette — Bumi Humus */
+  --bg-ivory: #FAF8F2;
+  --surface-card: #FFFDF9;
+  --surface-sage: #EEF2EC;
+  --primary-forest: #1B4332;
+  --primary-emerald: #2D6A4F;
+  --muted-sage: #748E79;
+  --sage-tint: #DDE5DC;
+  --earth-ochre: #8C5E3C;
+  --terracotta: #B4582F;
+
+  /* Core semantic ink & compatibility tokens */
+  --ink: #16241B;
+  --ink-soft: #4F6356;
+  --green-main: #1B4332;
+  --panel-cream: rgba(250, 248, 242, 0.80);
+  --panel-cream-solid: #FAF8F2;
+  --card-white: #FFFDF9;
+
+  /* Section & Drawer Accents */
+  --accent-konsep: #B4582F;
+  --accent-kait-bg: rgba(15, 42, 33, 0.88);
+  --accent-kait-solid: #0F2A21;
+  --accent-kait-ink: #EEF6E9;
+  --accent-kait-hi: #C8E972;
+  --accent-solusi: #C85A3D;
+  --accent-lanjut: #2D6A4F;
+  --accent-agro: #1B4332;
+
+  /* Atmospheric Sky Gradient (Modern Nature Ivory -> Soft Sage Morning) */
+  --sky-1: #C8DDD2;
+  --sky-2: #E5EFE7;
+  --sky-3: #F5F1E4;
+  --sky-4: #FAF8F2;
+
+  /* Kebun 3D Palette Variables */
+  --garden-grass: #8DB35C;
+  --garden-leaf-dark: #2F7D4A;
+  --garden-leaf-light: #6AA84F;
+  --garden-soil: #9A6B45;
+  --garden-wood: #A87C52;
+  --garden-roof: #C9573B;
+  --garden-water: #2FA6CC;
+  --garden-path: #E8D3A0;
+
+  /* Filter Musim Kanvas 3D */
+  --season-canvas-filter: none;
+
+  /* Aliran */
+  --flow-air: #1597FF;
+  --flow-org: #E57A1F;
+  --flow-food: #D93870;
+}
+
+:root[data-season="hujan"] {
+  --garden-grass: #5D9B52;
+  --garden-leaf-dark: #1B5E3A;
+  --garden-leaf-light: #499B58;
+  --garden-soil: #6A4930;
+  --season-canvas-filter: saturate(1.18) contrast(1.04) brightness(0.94) hue-rotate(7deg);
+}
+
+:root[data-season="kemarau"] {
+  --garden-grass: #B5A852;
+  --garden-leaf-dark: #4F7738;
+  --garden-leaf-light: #93A84C;
+  --garden-soil: #B88658;
+  --season-canvas-filter: sepia(0.2) saturate(1.14) brightness(1.04) hue-rotate(-10deg);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg-ivory);
+  }
+
+  body,
+  #root {
+    min-height: 100%;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg-ivory);
+  }
+
+  .font-serif-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  .font-hand {
+    font-family: "Caveat", cursive;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sky-pagi-bg {
+  background: linear-gradient(
+    180deg,
+    var(--sky-1) 0%,
+    var(--sky-2) 38%,
+    var(--sky-3) 76%,
+    var(--sky-4) 100%
+  );
+}
+
+/* Thin glassmorphism strictly for floating nav & bottom 3D toolbar */
+.glass-nature {
+  background-color: rgba(250, 248, 242, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(27, 67, 50, 0.12);
+  color: var(--ink);
+}
+
+.glass-pagi {
+  background-color: rgba(250, 248, 242, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(27, 67, 50, 0.12);
+  color: var(--ink);
+}
+
+.glass-kait {
+  background-color: var(--accent-kait-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(238, 246, 233, 0.18);
+  color: var(--accent-kait-ink);
+}
+
+.card-pagi {
+  background-color: var(--surface-card);
+  border: 1px solid rgba(27, 67, 50, 0.10);
+  color: var(--ink);
+}
+
+.nature-card {
+  background-color: var(--surface-card);
+  border: 1px solid rgba(27, 67, 50, 0.10);
+  box-shadow: 0 10px 30px -12px rgba(22, 36, 27, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.nature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -14px rgba(22, 36, 27, 0.13);
+  border-color: rgba(27, 67, 50, 0.22);
+}
+
+.btn-micro {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.btn-micro:hover {
+  transform: scale(1.02);
+}
+.btn-micro:active {
+  transform: scale(0.98);
+}
+.btn-micro:focus-visible {
+  outline: 2px solid var(--primary-forest);
+  outline-offset: 2px;
+}
+
+.text-ink {
+  color: var(--ink);
+}
+
+.text-ink-soft {
+  color: var(--ink-soft);
+}
+
+/* 3D Flip Cards for Analisis & Solusi */
+.flip-perspective {
+  perspective: 1100px;
+}
+.flip-inner {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.flip-card-flipped .flip-inner,
+.flip-inner.flip-card-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: box-shadow 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+}
+.flip-face-front {
+  transform: rotateY(0deg);
+  pointer-events: auto;
+}
+.flip-face-back {
+  transform: rotateY(180deg);
+  pointer-events: none;
+}
+.flip-card-flipped .flip-face-front {
+  pointer-events: none;
+}
+.flip-card-flipped .flip-face-back {
+  pointer-events: auto;
+}
+
+/* Flowing SVG link animation */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+.svg-flow-animate {
+  animation: dash-flow 0.9s linear infinite;
+}
+
+/* Atmospheric Morning Sun Rays & Floating Organic Particles */
+@keyframes garden-ray-breathe {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate3d(18px, 6px, 0) scaleX(1.08);
+  }
+}
+
+@keyframes garden-mote-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.75);
+  }
+  18% {
+    opacity: var(--mote-opacity, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--mote-dx, 26px), -34px, 0) scale(1);
+  }
+  82% {
+    opacity: var(--mote-opacity, 0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--mote-dx, 26px) * 1.4), -84px, 0)
+      scale(0.8);
+  }
+}
+
+@keyframes garden-dew-glide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(0.85);
+  }
+  20% {
+    opacity: var(--mote-opacity, 0.5);
+  }
+  80% {
+    opacity: var(--mote-opacity, 0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--mote-dx, -16px), 78px, 0) scale(1);
+  }
+}
+
+.garden-ray {
+  animation: garden-ray-breathe var(--ray-dur, 11s) ease-in-out infinite;
+  animation-delay: var(--ray-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.garden-mote-rise {
+  animation: garden-mote-drift var(--mote-dur, 14s) ease-in-out infinite;
+  animation-delay: var(--mote-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.garden-mote-dew {
+  animation: garden-dew-glide var(--mote-dur, 11s) ease-in-out infinite;
+  animation-delay: var(--mote-delay, 0s);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flip-inner,
+  .nature-card,
+  .btn-micro {
+    transition: none;
+  }
+  .nature-card:hover,
+  .btn-micro:hover,
+  .btn-micro:active {
+    transform: none;
+  }
+  .svg-flow-animate,
+  .garden-ray,
+  .garden-mote-rise,
+  .garden-mote-dew {
+    animation: none;
+  }
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(37, 56, 43, 0.06);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(47, 107, 74, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(47, 107, 74, 0.55);
+}
