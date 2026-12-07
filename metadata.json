@@ -1,0 +1,6 @@
+{
+  "name": "Bumi Humus",
+  "description": "Kebun vermikultur organik yang mengolah limbah hayati menjadi pupuk kascing murni kaya mikroba sepanjang tahun.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
